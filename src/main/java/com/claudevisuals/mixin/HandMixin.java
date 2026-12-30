@@ -20,7 +20,7 @@ public class HandMixin {
         if (!Modules.HANDS.enabled) return;
         int side = arm == HumanoidArm.RIGHT ? 1 : -1;
         poseStack.translate(side * Modules.HANDS.s(0).value, Modules.HANDS.s(1).value, -Modules.HANDS.s(2).value);
-        poseStack.mulPose(Axis.ZP.rotationDegrees(side * Modules.HANDS.s(4).value));
+        poseStack.rotateDegrees(Axis.ZP, side * Modules.HANDS.s(4).value);
         float scale = Modules.HANDS.s(3).value;
         poseStack.scale(scale, scale, scale);
     }
